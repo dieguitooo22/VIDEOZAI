@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para vos ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: 'Montserrat', sans-serif;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  text-align: center;
+  transition: background-image 1s ease-in-out;
+}
+
+body.day { background-image: url("MINECRAFTDIA.gif"); }
+body.night { background-image: url("MINECRAFTNOCHE.gif"); }
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  z-index:-1;
+}
+
+h1 { color:#ff4d6d; font-family:'Pacifico',cursive; font-size:40px; }
+h2 { color:#ff9ecb; margin-top:40px; }
+h3 { margin-top:25px; }
+
+p {
+  max-width:420px;
+  margin:10px auto;
+  line-height:1.6;
+}
+
+video,img,iframe {
+  width:90%;
+  max-width:420px;
+  border-radius:16px;
+  margin-top:15px;
+}
+
+button.song {
+  width:200px;
+  padding:10px;
+  margin:10px auto;
+  border:none;
+  border-radius:12px;
+  background:#ff4d6d;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+
+#contador { margin-top:10px; }
+
+#yesBtn { transition: transform 0.3s; }
+
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 24px;
+  animation: fall 5s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Te la creisteeee muajajajaj</h1>
+
+<p>
+hola mi amooor te hice una pagina con el poco conocimiento en programacion q tenia, como no soy bueno con las manualidadess, te hice algo que realmente si se hacer. espero q no estes decepcionada pq capaz esperabas algo mas,
+la carta y la cartita tambien las hice con mucho amor aunque te re trolie muajajajajaj.
+</p>
+
+<h2>Nos amamos hace...</h2>
+<div id="contador"></div>
+
+<h2>Videito 1</h2>
+<iframe src="https://drive.google.com/file/d/1NQEEvgxG1etek4ot4DxkcMQHOQNiTA9-/preview" height="250" allow="autoplay"></iframe>
+
+<h2>PAREJAS QUE APARECEN</h2>
+
+<h3>MIYAMURA Y HORI</h3>
+<img src="MIYAMURAYHORI.jpg">
+<p>tienen una relación hermosa y me hacen acordar mucho a nosotros.</p>
+
+<h3>RENTARO Y WAGURI</h3>
+<img src="RENTAROYWAGURI.png">
+<p>se re descansan pero se aman un montón, literal nosotros.</p>
+
+<h3>KOMI Y TADANO</h3>
+<img src="KOMIYTADANO.jpg">
+<p>re tímidos pero con un amor re puro.</p>
+
+<h3>NARUTO Y HINATA</h3>
+<img src="NARUTOYHINATA.png">
+<p>cómo no ponerlos si somos ellos dos, aparte me hace acordar mucho a tu mami.</p>
+
+<h3>GOJO Y MARIN</h3>
+<img src="GOJOUYMARIN.jpg">
+<p>los dos están re lokitos y son tal para cual como nosotros.</p>
+
+<h3>CHINATSU Y TAIKI</h3>
+<img src="BLUEBOX.png">
+<p>ella siempre lo apoya y siempre está ahí para él, igual que vos conmigo.</p>
+
+<h3>SHOUYA Y SHOUKO</h3>
+<img src="SHOUYAYSHOUKO.png">
+<p>la definición de amor verdadero.</p>
+
+<h2>Videito 2</h2>
+<iframe src="https://drive.google.com/file/d/1hBfuTBWmBod1B0ZbhK1ENHlvCuJtibD6/preview" height="250" allow="autoplay"></iframe>
+
+<h2>NOSOTROOOOOOOSSS</h2>
+<img src="ZAIFOTONORMAL.jpg">
+<img src="ZAITRISTE.jpg">
+
+<h2>CANCIONES QUE ME HACEN ACORDAR A TI</h2>
+<button class="song" onclick="playSong('JAMAS.mp3')">JAMAS</button>
+<button class="song" onclick="playSong('MUSEO.mp3')">MUSEO</button>
+<button class="song" onclick="playSong('VIVOPORTI.mp3')">VIVO POR TI</button>
+<button class="song" onclick="playSong('YOKO.mp3')">YOKO</button>
+
+<audio id="player"></audio>
+
+<h2>💍 ¿Quieres pasar toda tu vida junto a mí?</h2>
+<button id="yesBtn" class="song" onclick="yes()">sipiriliii</button>
+<button id="noBtn" class="song" onclick="no()">noporoloo</button>
+<p id="loveResult"></p>
+
+<script>
+const player = document.getElementById("player");
+
+function playSong(src){
+  if(player.src.includes(src) && !player.paused){
+    player.pause();
+  } else {
+    player.src = src;
+    player.play();
+  }
+}
+
+const startDate = new Date("2025-09-21T00:00:00");
+const contador = document.getElementById("contador");
+
+function actualizarContador() {
+  const now = new Date();
+  let diff = Math.floor((now - startDate) / 1000);
+
+  const segundos = diff % 60;
+  diff = Math.floor(diff / 60);
+  const minutos = diff % 60;
+  diff = Math.floor(diff / 60);
+  const horas = diff % 24;
+  diff = Math.floor(diff / 24);
+  const dias = diff % 30;
+  const meses = Math.floor(diff / 30);
+
+  contador.innerHTML = `${meses} meses 💕 ${dias} días 💕 ${horas} horas 💕 ${minutos} minutos 💕 ${segundos} segundos`;
+}
+setInterval(actualizarContador,1000);
+actualizarContador();
+
+function setBackgroundByTime(){
+  const hour = new Date().getHours();
+  document.body.classList.remove("day","night");
+  if(hour >= 7 && hour < 19){
+    document.body.classList.add("day");
+  } else {
+    document.body.classList.add("night");
+  }
+}
+setBackgroundByTime();
+
+let size = 1;
+function no(){
+  size += 0.2;
+  document.getElementById("yesBtn").style.transform = `scale(${size})`;
+}
+
+function yes(){
+  document.getElementById("loveResult").innerHTML = "sabía que ibas a decir que sí muajajjaj te amo para siempre";
+
+  for(let i=0;i<40;i++){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20+Math.random()*30)+"px";
+    heart.style.animationDuration = (3+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
